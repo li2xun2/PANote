@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方方土《价格行为学》P3 信号K线与入场(1) · 学习笔记</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#1f2733; --muted:#64748b;
+    --line:#e3e8ef; --accent:#b4232d; --accent-soft:#fff1f1;
+    --blue:#2563eb; --blue-soft:#eff5ff; --green:#0f766e; --green-soft:#effbf8;
+    --amber:#b45309; --amber-soft:#fff8ea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.75;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+  header{background:linear-gradient(135deg,#ffffff 0%,#fdf4f4 100%);border:1px solid var(--line);border-radius:16px;padding:28px 30px;margin-bottom:22px}
+  h1{margin:0 0 8px;font-size:27px;letter-spacing:.3px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--muted)}
+  h2{font-size:20px;margin:30px 0 12px;padding-left:12px;border-left:4px solid var(--accent)}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:12px 0}
+  .tldr{border-left:4px solid var(--accent);background:var(--accent-soft)}
+  .tldr ul{margin:8px 0 0;padding-left:20px}
+  .tldr li{margin:6px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .kpi .n{font-size:23px;font-weight:700;color:var(--accent)}
+  .kpi .l{font-size:13px;color:var(--muted);margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#f8fafc;font-weight:600;white-space:nowrap}
+  .note{background:var(--blue-soft);border-left:4px solid var(--blue);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:14px}
+  .warn{background:var(--green-soft);border-left:4px solid var(--green);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:14px}
+  .amber{background:var(--amber-soft);border-left:4px solid var(--amber);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:14px}
+  ol.step{counter-reset:s}
+  ol.step li{margin:8px 0;padding-left:4px}
+  code{background:#f1f5f9;border-radius:4px;padding:1px 6px;font-size:13px;color:#0f172a}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--blue)}
+  details p{margin:10px 0 4px;color:#334155}
+  .quote{font-style:italic;color:var(--muted);border-left:3px solid var(--line);padding-left:14px;margin:10px 0}
+  .src{font-size:12px;color:var(--muted);margin-top:6px}
+  .disclaimer{margin-top:34px;padding:16px 18px;background:#fff;border:1px dashed #d6dde6;border-radius:10px;color:var(--muted);font-size:13px}
+  svg{display:block;max-width:100%;height:auto;margin:10px auto}
+  .cap{text-align:center;font-size:12px;color:var(--muted);margin-top:-4px}
+  .bad{color:var(--accent);font-weight:600}
+  .good{color:var(--green);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>方方土《价格行为学》P3 · 信号 K 线与入场(1)</h1>
+  <p class="sub">B站合集 BV1G2AgzkELu 第 3P「1.2.信号K线 &amp; 入场(1)」，23:29。对应 Al Brooks 视频课第 8 章 A–D，本集讲上半部分。依据视频音频逐字转写整理，专有名词按上下文校正。</p>
+  <div class="meta">
+    <span class="tag">关键词：信号K / 趋势K / 震荡K / Stop Order / 背景优先</span>
+    <span class="tag">承接 P2 蜡烛图</span>
+    <span class="tag">整理日期：2026-11-26</span>
+  </div>
+</header>
+
+<div class="card tldr">
+  <strong>先读这里 · 一节课的核心</strong>
+  <ul>
+    <li><b>信号 K 线 = 有方向性的趋势 K 线，收在最高（做多）或最低（做空）</b>；影线长、实体小、没有方向性的震荡 K 不是好信号。</li>
+    <li><b>看到信号 K 不要在收盘直接买/卖</b>：等它“生效”——做多要突破信号 K 的最高点，在上方 1 tick 挂 <code>buy stop</code>；做空反之。这样风险清楚，还能避开假信号。</li>
+    <li><b>背景永远比信号 K 更重要</b>：强下降通道里两根漂亮阳线也不能做多（第一次反转 80% 失败）；震荡区间里大信号 K 反而被反做，小信号 K 在边缘更好用。</li>
+    <li>新手两大病：①不等信号就左侧入场；②不会识别好信号 K。改善这两点，交易会明显稳定。</li>
+  </ul>
+</div>
+
+<div class="grid">
+  <div class="kpi"><div class="n">1 tick</div><div class="l">信号 K 最高点上方 / 最低点下方的挂单距离</div></div>
+  <div class="kpi"><div class="n">80%</div><div class="l">强趋势中第一次反转尝试失败的经验概率</div></div>
+  <div class="kpi"><div class="n">≥3 根</div><div class="l">强下降趋势中，考虑做多反转通常需要连续阳线的数量门槛</div></div>
+  <div class="kpi"><div class="n">90%+</div><div class="l">视频所述当前量化/程序交易占成交量的比例（口述口径）</div></div>
+</div>
+
+<h2>一、这节课在整套体系里的位置</h2>
+<div class="card">
+  <p>信号 K 主要用于<b>反转交易</b>：既有大趋势的大反转，也有“顺大逆小”的小反转——例如左侧是上涨趋势、中间出现一段小回调，此时顺大趋势、逆小回调，等信号 K 出现再做多。</p>
+  <ul>
+    <li>它与 P2 直接衔接：P2 教你“K 线怎么走出来的”，P3 教你“哪根 K 线可以让我下单”。</li>
+    <li>方方土强调：专题课讲理论，<b>每日实盘复盘逐 K 分析</b>（TradingView 回放功能）才真正把规则练成手感。</li>
+    <li>本集未讲完的部分（跟随 follow-through、两根 K 反转 TB、第二入场点 second entry、订单类型详解）放在 P4。</li>
+  </ul>
+</div>
+
+<h2>二、信号 K 的识别：先看类型，再看质量</h2>
+<div class="card">
+  <h3>1. 两类 K 线</h3>
+  <table>
+    <tr><th>类型</th><th>外观</th><th>作为信号 K</th></tr>
+    <tr><td>趋势 K（Trend bar）</td><td>实体大、影线占比小，收在最高/最低附近；日内确有方向性推进</td><td class="good">好信号 K 的必要条件</td></tr>
+    <tr><td>震荡 K（Trading range bar）</td><td>实体小、影线长，接近十字星；日内来回震荡、收盘≈开盘</td><td class="bad">没有方向性，不是好信号 K</td></tr>
+  </table>
+  <div class="note">实体与影线差不多、模棱两可时，<b>用背景判定</b>：处在上涨趋势中就偏趋势 K，处在无方向的区域就不算。同样是十字星，在下降趋势下方，更多人愿意卖空而不是做多。</div>
+
+  <svg viewBox="0 0 680 190" role="img" aria-label="做多信号K线质量示意">
+    <rect x="0" y="0" width="680" height="190" fill="#ffffff"/>
+    <text x="30" y="25" fill="#1f2733" font-size="14" font-weight="bold">做多信号 K 的质量排序（图示为概念示意）</text>
+    <!-- best -->
+    <rect x="60" y="45" width="30" height="95" fill="#f3b6b8" stroke="#b4232d"/>
+    <text x="55" y="165" fill="#0f766e" font-size="12" font-weight="bold">最佳</text>
+    <text x="105" y="88" fill="#64748b" font-size="12">大阳线，收在最高，无上影</text>
+    <text x="105" y="108" fill="#64748b" font-size="12">收盘时买方完全掌控</text>
+    <!-- acceptable -->
+    <rect x="310" y="55" width="30" height="85" fill="#f3b6b8" stroke="#b4232d"/>
+    <line x1="325" y1="45" x2="325" y2="58" stroke="#b4232d" stroke-width="2"/>
+    <text x="305" y="165" fill="#b45309" font-size="12" font-weight="bold">可接受</text>
+    <text x="355" y="88" fill="#64748b" font-size="12">略带上影 / 实体稍小</text>
+    <text x="355" y="108" fill="#64748b" font-size="12">需要更好的背景来补偿</text>
+    <!-- poor -->
+    <rect x="540" y="75" width="30" height="65" fill="#e2e8f0" stroke="#94a3b8"/>
+    <line x1="555" y1="50" x2="555" y2="155" stroke="#94a3b8" stroke-width="2"/>
+    <text x="530" y="175" fill="#b4232d" font-size="12" font-weight="bold">较差</text>
+    <text x="585" y="95" fill="#64748b" font-size="12">实体小、影线长</text>
+  </svg>
+  <p class="cap">做空信号 K 完全对称：大阴线收在最低最佳。</p>
+
+  <h3>2. 50% 位置：先有位置，再等信号</h3>
+  <p>上涨趋势中的 50% 回调、下降趋势中的 50% 反弹，都是重要的潜在支撑/阻力位。但<b>“可能有支撑”不等于“一定有支撑”</b>：没看到信号前的买入属于左侧交易。看到信号（止跌 + 阳线收在高位）再进，胜率更高、盈亏比略吃亏——这正是 Al Brooks 给绝大多数交易者尤其是新手的建议：<b>等</b>。</p>
+</div>
+
+<h2>三、入场机制：为什么用 Stop Order 而不是买收盘</h2>
+<div class="card">
+  <h3>触发规则</h3>
+  <ul>
+    <li>做多：信号 K 的最高点被突破才算“生效”，在<b>最高点上方 1 tick</b> 挂 <code>buy stop</code>，让市场把你带进去。</li>
+    <li>做空：在信号 K <b>最低点下方 1 tick</b> 挂 <code>sell stop</code>。</li>
+    <li>止损：放在信号 K 低点（做多）或高点（做空）之外一点；目标看 1R / 2R、前高前低、或测量移动。</li>
+  </ul>
+
+  <h3>为什么这么做（视频给出的四个理由）</h3>
+  <ol class="step">
+    <li><b>风险可定义</b>：直接在大阴线收盘赌反转，逻辑上成立，但止损放哪里很难办；有信号 K 后止损位置一目了然。</li>
+    <li><b>避开未触发的假信号</b>：视频案例中，信号 K 之后的第二根 K 没能超过前高，单子根本不会成交，等于避开一笔亏损；若直接买收盘则会亏很多。</li>
+    <li><b>胜率换盈亏比</b>：事后看盈亏比差一些，但胜率更高，适合绝大多数人。有经验者可用大止损 + 逢低加仓，但对执行力要求极高。</li>
+    <li><b>新手默认用 Stop Order</b>：Al Brooks 建议绝大部分时间如此；limit / market / join bid / join ask 等订单类型留待后续视频。</li>
+  </ol>
+  <div class="quote">“看到信号 K 的时候，不要急着入场，要等待这个信号 K 生效。” —— P3 转写</div>
+  <p>另外，两根 K 组合起来看会形成“两根 K 反转”（TB reversal，Two-Bar Reversal）结构，下一期会讲。</p>
+</div>
+
+<h2>四、贯穿全课的主线：背景 &gt; 信号 K</h2>
+<div class="card">
+  <table>
+    <tr><th>背景</th><th>同样的 K 线意味着什么</th><th>怎么做</th></tr>
+    <tr><td><b>强下降趋势 / 下降窄通道</b></td><td>两根漂亮大阳线也只是小反弹；第一次反转约 80% 失败，市场是 <code>Always in short</code></td><td>不能做多；空头会在阳线高点上方 1 tick 等做空。要反转需极大阳线、或连续至少 3 根阳线收高、或收盘站上 EMA20</td></tr>
+    <tr><td><b>上涨趋势</b></td><td>长下影阴线 = 空头尝试反转失败、没有力量；有人买它的收盘赌趋势继续</td><td>可以买收盘 / 等待更好的信号 K；强趋势窄通道里 <code>Always in long</code>，对信号 K 要求很低</td></tr>
+    <tr><td><b>下降趋势（同根长下影阴线）</b></td><td>只是一次反弹，不是做多信号；后面往往继续卖</td><td>即使要做多也要等上方 1 tick 触发，而不是收盘直接买</td></tr>
+    <tr><td><b>窄震荡区间</b></td><td>大阳线收最高被卖下去、大阴线收最低被买上来；大信号 K 会被“反做”</td><td>等明确突破；或在上下沿挂限价高抛低吸；小/中等信号 K 在区间边缘反而更好（止损近、目标远）</td></tr>
+    <tr><td><b>关键位 + 结构共振</b></td><td>50% 反弹位 + 三推楔形（含嵌套楔形）+ 做空信号 K</td><td>背景、结构、信号三者对齐 = 高质量机会，可拿大波段</td></tr>
+  </table>
+  <div class="warn"><b>不要追求完美交易。</b>“好结构 + 完美信号 K”同时出现的机会很少；过度追求会导致一整天一笔都没有。信号 K 不完美但背景对了，依然可以交易——代价是止损稍远、盈亏比变差。</div>
+  <p>视频还给出量化视角的解释：当前程序化交易占成交量 90% 以上（讲师口述），电脑更关心<b>左侧环境与结构</b>是否到位，所以位置对了，即使信号 K 一般也能成交出行情。</p>
+</div>
+
+<h2>五、案例库（按视频出现顺序）</h2>
+<div class="card">
+  <ol class="step">
+    <li><b>50% 回调处的突破失败</b>：先尝试向下破前低失败、收在高位 → 做多信号 K；在其高点上方 1 tick 挂 buy stop 入场，止损放信号 K 低点下方。</li>
+    <li><b>两根大阴线“强势突破”却无跟随</b>：后续没有阴线确认，follow through 很差 → 大阳线成为做多信号 K；直接在阴线收盘买风险难控，等触发更稳。</li>
+    <li><b>下降窄通道里的两根好阳线</b>：背景太差，不能做多；空头在上方等做空。后来出现一根几乎吞掉前两根阴线的大阳线，才可以小仓位试多并逢低加仓（10–20% 情况仍会暴力向下，需控仓）。</li>
+    <li><b>信号 K 出现但下一根没突破前高</b>：buy stop 未触发 → 自动避开亏损；证明订单类型的价值。</li>
+    <li><b>震荡区间上沿的阴线</b>：单看实体不大、收得也不够低，但背景对了（三次上冲失败 + 压力区），在下方 1 tick 挂 sell stop，是好机会。</li>
+    <li><b>大吞噬阴线出现在上涨中途</b>：大概率只是多头止盈，不是反转；后续无阴线跟随 → 不能做空。</li>
+    <li><b>双顶 + 新高失败</b>：多头尝试创新高立刻跌回，大阴线吞噬 → 第一入场点在信号 K 下方，第二入场点胜率更高（P4 细讲）；止损放新高，目标 2R 或双顶颈线翻测。</li>
+    <li><b>下降趋势中的嵌套楔形（nested wedge）</b>：三推中的第三推又含小三推，位于 50% 反弹压力位 → 即使没有完美信号 K 也可做空，后续跌幅远超前低。</li>
+  </ol>
+</div>
+
+<h2>六、多周期与不同图表类型</h2>
+<div class="card">
+  <p>5 分钟图上没有好信号 K，不代表其他周期没有：同一位置在 1 分钟或 12 分钟图上可能有漂亮的信号 K。视频<b>不是</b>让你去找 7、12、13 分钟这种奇怪周期，而是说：<b>只要环境对了，总有一个时间级别能看到好信号</b>，不必纠结完美。</p>
+  <p>同理，<code>tick chart</code>（每跳动 N tick 收一根）与 <code>volume chart</code>（每成交 N 手收一根）上也会出现信号 K。关键仍是左侧的 context（上下文）是否支持这笔交易。</p>
+</div>
+
+<h2>七、新手最常见的两个问题（观众成交记录观察）</h2>
+<div class="card">
+  <div class="grid">
+    <div class="kpi"><div class="n">问题 1</div><div class="l"><b>不够耐心</b>：没等信号 K 就左侧盲目入场。左侧交易对仓位管理、执行力要求极高，多数人做不到。</div></div>
+    <div class="kpi"><div class="n">问题 2</div><div class="l"><b>不会识别</b>：分不清什么是好的信号 K，把震荡 K、下降趋势中的长下影当机会。</div></div>
+  </div>
+  <div class="note">改进方法很朴素：<b>不看到信号 K 就不入场，看到后等触发再入场</b>。视频称多位观众反馈这样做之后交易明显更稳定、不必要的亏损减少。</div>
+</div>
+
+<h2>八、自测：确认你真的吸收了</h2>
+<div class="card">
+  <details><summary>1. 什么样的 K 线才算好的做多信号 K？</summary><p>有方向性的趋势 K：实体大、影线小，最好收在最高且无上影。实体偏小或上影偏长时，需要更好的背景（前期下跌不强、关键支撑位）来补偿。</p></details>
+  <details><summary>2. 为什么在信号 K 上方 1 tick 挂 buy stop，而不是看到收盘就买？</summary><p>让信号 K 先“生效”（最高点被突破确认有买盘）；风险边界清晰（止损放信号 K 低点下方）；若下一根没能突破，订单不成交，自动避开假信号。</p></details>
+  <details><summary>3. 强下降趋势中出现两根收在高位的大阳线，能不能做多？</summary><p>不能。强趋势中第一次反转约 80% 失败，属于 Always in short；空头更可能在阳线上方 1 tick 等做空。需要极大阳线、连续 3 根阳线收高或站上 EMA20 才提高反转可能。</p></details>
+  <details><summary>4. 同一根长下影阴线，在上涨趋势和下降趋势中含义有何不同？</summary><p>上涨趋势中代表空头反转失败、买方力量强，可买收盘；下降趋势中只是一次反弹，之后往往继续下跌，不能当买入信号。</p></details>
+  <details><summary>5. 窄震荡区间里，为什么大信号 K 反而不好用？</summary><p>区间中大阳线收高会被卖下、大阴线收低会被买上，追涨杀跌两头挨打；大信号 K 止损远、目标近，盈亏比差。更好做法是等突破，或在边缘用小信号 K / 限价单高抛低吸。</p></details>
+  <details><summary>6. 5 分钟图没有好信号 K 怎么办？</summary><p>不必强行交易，也不要乱找奇怪周期。环境/结构对了，换到 1 分钟或其他图表类型通常能找到可用信号；关键是 context 而非周期本身。</p></details>
+</div>
+
+<h2>九、复盘清单（下次看盘直接照做）</h2>
+<div class="card">
+  <ul>
+    <li>□ 先写背景：强趋势 / 窄通道 / 震荡区间 / 关键位（50%、前高前低、EMA20）</li>
+    <li>□ 判断候选 K 是趋势 K 还是震荡 K；实体是否够大、是否收在极值</li>
+    <li>□ 这根 K 在这个背景里到底代表“反转成功”还是“一次反弹”？</li>
+    <li>□ 在信号 K 上方/下方 1 tick 挂单，写清“未触发就不算交易”</li>
+    <li>□ 止损放信号 K 之外；目标写清 1R/2R 还是前高前低</li>
+    <li>□ 检查 follow-through：后续有没有同方向 K 线确认？没有则不当强信号</li>
+    <li>□ 记录自己有没有没等信号就进场、有没有在震荡区间追大信号 K</li>
+  </ul>
+</div>
+
+<div class="card amber">
+  <b>下一期（P4）会接着讲：</b>跟随（follow-through）质量、两根 K 反转 TB、第二入场点 second entry（胜率更高）、以及 stop / limit / market order 的详细用法。本集是“识别与入场”，下集是“确认与二次机会”。
+</div>
+
+<div class="disclaimer">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  <br><br>资料来源：B站 BV1G2AgzkELu 第 3P 音频转写；文中 80%、90%+ 等数值均为视频中讲师所述经验统计与口述口径，非独立回测结果，需自行验证。
+</div>
+
+</div>
+</body>
+</html>

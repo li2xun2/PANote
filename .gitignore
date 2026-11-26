@@ -1,0 +1,16 @@
+# 课程视频与音频（版权原因，不入库）
+*.mp4
+*.mp3
+*.m4a
+*.wav
+media/
+
+# 字幕与完整转写稿（不入库）
+*.srt
+*.vtt
+*transcript*
+
+# 本地工作区数据
+.workbuddy/
+.DS_Store
+Thumbs.db

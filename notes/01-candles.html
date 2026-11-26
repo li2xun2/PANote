@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方方土《价格行为学》第一节学习笔记</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#1f2733; --muted:#64748b;
+    --line:#e3e8ef; --accent:#b4232d; --accent-soft:#fff1f1;
+    --blue:#2563eb; --blue-soft:#eff5ff; --green:#0f766e; --green-soft:#effbf8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.75;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+  header{background:linear-gradient(135deg,#ffffff 0%,#fdf4f4 100%);border:1px solid var(--line);border-radius:16px;padding:28px 30px;margin-bottom:22px}
+  h1{margin:0 0 8px;font-size:28px;letter-spacing:.3px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--muted)}
+  h2{font-size:20px;margin:30px 0 12px;padding-left:12px;border-left:4px solid var(--accent)}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:12px 0}
+  .tldr{border-left:4px solid var(--accent);background:var(--accent-soft)}
+  .tldr ul{margin:8px 0 0;padding-left:20px}
+  .tldr li{margin:6px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .kpi .n{font-size:24px;font-weight:700;color:var(--accent)}
+  .kpi .l{font-size:13px;color:var(--muted);margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#f8fafc;font-weight:600;white-space:nowrap}
+  .note{background:var(--blue-soft);border-left:4px solid var(--blue);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:14px}
+  .warn{background:var(--green-soft);border-left:4px solid var(--green);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:14px}
+  .step{counter-reset:s}
+  .step li{margin:8px 0;padding-left:4px}
+  code{background:#f1f5f9;border-radius:4px;padding:1px 6px;font-size:13px;color:#0f172a}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--blue)}
+  details p{margin:10px 0 4px;color:#334155}
+  .quote{font-style:italic;color:var(--muted);border-left:3px solid var(--line);padding-left:14px;margin:10px 0}
+  .src{font-size:12px;color:var(--muted);margin-top:6px}
+  .disclaimer{margin-top:34px;padding:16px 18px;background:#fff;border:1px dashed #d6dde6;border-radius:10px;color:var(--muted);font-size:13px}
+  svg{display:block;max-width:100%;height:auto;margin:10px auto}
+  .cap{text-align:center;font-size:12px;color:var(--muted);margin-top:-4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>方方土《价格行为学》第一节 · 学习笔记</h1>
+  <p class="sub">来源：B站 BV1G2AgzkELu《完整整理合集【价格行为学】专题课程》（UP：价格行为PA）。本篇依据视频音频逐字转写整理，专有名词按上下文校正。</p>
+  <div class="meta">
+    <span class="tag">P1 · 0.介绍阿尔布鲁克斯和他的视频课（28:02）</span>
+    <span class="tag">P2 · 1.1.蜡烛图（15:02）</span>
+    <span class="tag">整理日期：2026-11-26</span>
+  </div>
+</header>
+
+<div class="card tldr">
+  <strong>先读这里 · 一节课的核心</strong>
+  <ul>
+    <li><b>P1 是导览</b>：认识 Al Brooks、他的学习路线与视频课章节地图——先学什么、后学什么。</li>
+    <li><b>P2 是正课第一节</b>：K 线不是静态图形，而是<b>一段日内过程的快照</b>；读 K 线要能反推出小周期发生了什么。</li>
+    <li>三条可操作的经验规律：<b>影线端点大概率在早盘形成</b>；<b>早盘强趋势被反转，也很难超过起涨点太多（约 90%）</b>；<b>开盘价是磁铁</b>。</li>
+    <li>交易决策顺序永远是：<b>背景 → 信号 K → 入场方式 → 止损/目标</b>，而不是看到一根 K 线就下单。</li>
+  </ul>
+</div>
+
+<div class="grid">
+  <div class="kpi"><div class="n">200 个</div><div class="l">Al Brooks 标准版视频总数，约 100 小时（据 P1 口述）</div></div>
+  <div class="kpi"><div class="n">2–5 遍</div><div class="l">方方土本人每个视频的观看遍数；30 分钟视频要学 1.5–2 小时</div></div>
+  <div class="kpi"><div class="n">约 90%</div><div class="l">早盘强趋势被反转后，不会超过起涨点太多的经验概率</div></div>
+  <div class="kpi"><div class="n">0.8%</div><div class="l">视频中举例的 SPY 日均波幅（最高到最低），用作“早盘趋势够不够强”的标尺</div></div>
+</div>
+
+<h2>一、先搞清楚：你说的“第一节”是哪一节？</h2>
+<div class="card">
+  <table>
+    <tr><th>合集位置</th><th>标题</th><th>时长</th><th>性质</th></tr>
+    <tr><td>P1</td><td>0.介绍阿尔布鲁克斯和他的视频课</td><td>28:02</td><td>开篇导览：人物、课程结构、学习方法、翻译插件</td></tr>
+    <tr><td>P2</td><td>1.1.蜡烛图——每天都在看，却忽视了 K 线传达的真正信息</td><td>15:02</td><td>正课第一节：如何“读”K 线</td></tr>
+  </table>
+  <p class="src">上面两节都整理在本篇：如果只想学正课，直接从第二部分“蜡烛图”开始看。</p>
+</div>
+
+<h2>二、P1 精要：Al Brooks 与学习路线</h2>
+<div class="card">
+  <h3>人物线与核心观念</h3>
+  <ul>
+    <li>Al Brooks 出身贫困，靠学业成为眼科手术医生；30 岁出头税后年收入已超 100 万美元。但他对金融市场更感兴趣，曾<b>连续前 10 年交易亏损</b>，花 1 万多小时写指标、花钱请人写指标、花钱拜师（遇到骗子）。</li>
+    <li>1987 年前后，为了陪伴三个女儿成长，他真正认真做起交易，最终靠交易“退休”。视频强调：<b>赚钱的动机（家人、时间自由）很正当，但不能替代对市场的认知和风控能力</b>。</li>
+    <li>他强调 <code>tick</code> 是价格最小跳动单位，但每一跳都是钱砸出来的，<b>有意义、不是随机噪音</b>；差一个 tick 结果可能不同。方方土据此强调：市面上的“价格行为 / 裸 K”与 Al Brooks 体系差距很大。</li>
+  </ul>
+  <div class="quote">“一笔交易你要能够找到出处——严格知道它出自哪一节课程，甚至哪一张图表是一模一样的。” —— P1 转写</div>
+
+  <h3>他的学习方法（可以直接照搬）</h3>
+  <ol class="step">
+    <li>每个视频看 2–5 遍；把每张课件截图下来，做成自己的 PPT 并加注释，补充相似图例。</li>
+    <li>用英文复述 → 转成自己的中文理解 → 写下来 → 再讲出来。重复到形成肌肉记忆。</li>
+    <li><b>一次只专攻一个形态</b>：如三推楔形（24A–E）学完 → 复盘模拟到能稳定赚小钱 → 再学缺口（11A–D）→ 再学大反转（38–39D）等。</li>
+    <li>每个形态都要把上涨/下跌 × 成功/失败四种情况都学会，知道各自概率与盈亏比。</li>
+  </ol>
+
+  <h3>视频课章节地图（按优先级跳着看也行）</h3>
+  <table>
+    <tr><th>主题</th><th>章节</th><th>为什么优先</th></tr>
+    <tr><td>基础与术语</td><td>第 1 章 Getting Started（尤其第 6 个视频：成功交易员特质）</td><td>大量专有名词与缩写，先扫盲</td></tr>
+    <tr><td>止损（最高优先）</td><td>第 33 章 A–G，共 7 个视频</td><td>新手最常问的问题；避免大亏是核心规则</td></tr>
+    <tr><td>风险控制 / 犯错管理</td><td>第 51–52 章</td><td>“一笔好交易变坏了怎么办”、大亏后如何处理</td></tr>
+    <tr><td>波段 vs 剥头皮</td><td>第 49–50 章；bonus 9、10、14（15 秒 K 线实盘）</td><td>搞清楚自己适合哪种交易</td></tr>
+    <tr><td>形态专题</td><td>三推楔形 24A–E；缺口 11A–D；大反转 38–39D</td><td>一次攻一个，学完即练</td></tr>
+    <tr><td>通道与震荡区间</td><td>第 43–47 章</td><td>宽通道 / 窄通道 / 震荡区间的最高频困惑</td></tr>
+  </table>
+  <div class="note">看不懂时不必死磕顺序：先挑“止损、仓位管理、异常处理”这些最重要的问题看；第一遍会觉得混乱，第二遍会有“全部连起来”的恍然大悟感。</div>
+</div>
+
+<h2>三、P2 正课第一节：蜡烛图到底在说什么</h2>
+
+<div class="card">
+  <h3>1. 提问方式：不要问“它是什么形态”，要问“它怎么走出来的”</h3>
+  <p>视频开头的问题是：一段上涨趋势里，很多 K 线有长下影线——这个最低点是早盘形成的，还是尾盘形成的？答案几乎是<b>早盘</b>：先跌下去，再反转上来，最后收在最高附近。同理，下降趋势中带长上影线的 K 线，其最高点大概率在早盘（前半小时）形成。</p>
+  <p>这段有 10 根 K 线、其中 7 根有明显下影线，意味着如果这是日 K，10 天里可能有 7 天存在“早盘下跌→反转做多”的好机会，而且顺大趋势，胜率与盈亏比都好。</p>
+
+  <svg viewBox="0 0 680 230" role="img" aria-label="K线形成过程示意">
+    <rect x="0" y="0" width="680" height="230" fill="#ffffff"/>
+    <line x1="40" y1="190" x2="640" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="40" y="26" fill="#1f2733" font-size="14" font-weight="bold">同一根日K，三种典型日内路径（示意，非真实行情）</text>
+    <!-- candle 1: up trend with lower shadow -->
+    <rect x="90" y="70" width="26" height="90" fill="#f3b6b8" stroke="#b4232d"/>
+    <rect x="99" y="120" width="8" height="70" fill="#b4232d"/>
+    <line x1="103" y1="60" x2="103" y2="160" stroke="#b4232d" stroke-width="2"/>
+    <text x="72" y="212" fill="#64748b" font-size="12">上涨趋势：长下影</text>
+    <text x="132" y="92" fill="#b4232d" font-size="12">低点在早盘</text>
+    <path d="M140 120 Q160 165 185 120" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="150" y="150" fill="#2563eb" font-size="11">日内：先跌后涨</text>
+    <!-- candle 2: down trend with upper shadow -->
+    <rect x="300" y="70" width="26" height="90" fill="#b7ddd7" stroke="#0f766e"/>
+    <rect x="309" y="100" width="8" height="70" fill="#0f766e"/>
+    <line x1="313" y1="60" x2="313" y2="160" stroke="#0f766e" stroke-width="2"/>
+    <text x="282" y="212" fill="#64748b" font-size="12">下降趋势：长上影</text>
+    <text x="343" y="92" fill="#0f766e" font-size="12">高点在早盘</text>
+    <path d="M353 120 Q375 75 398 120" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="360" y="80" fill="#2563eb" font-size="11">日内：先涨后跌</text>
+    <!-- candle 3: doji -->
+    <rect x="510" y="112" width="26" height="8" fill="#94a3b8" stroke="#475569"/>
+    <line x1="523" y1="55" x2="523" y2="175" stroke="#475569" stroke-width="2"/>
+    <text x="492" y="212" fill="#64748b" font-size="12">十字星</text>
+    <text x="553" y="100" fill="#475569" font-size="12">高低点至少一个</text>
+    <text x="553" y="118" fill="#475569" font-size="12">在早盘形成</text>
+  </svg>
+  <p class="cap">图为概念示意。视频强调：十字星高低点都在尾盘形成的情况很少，且基本由事件驱动（如美东 14:00 FOMC、苹果发布会）。</p>
+
+  <h3>2. 规律一：「早盘强趋势」是判断反转交易的背景</h3>
+  <p>视频用统计与逻辑解释为什么早盘起涨点下方买盘强：</p>
+  <ul>
+    <li>若早盘已经暴涨约 1%（SPY 日均波幅约 0.8%），即便全天被完全反转，收盘更可能是十字星 / 小阴小阳，而不是大阴线；<b>从大阳线反转成大阴线的概率只有约 10% 甚至更低</b>。</li>
+    <li>因此价格回到起涨点附近及下方时，<b>约 90% 的概率买方多于卖方</b>。买方有两类：空头止盈 + 多头逢低做 scalp。</li>
+    <li>结论：在这种背景下，<b>逢低买入（或买入信号 K 上方 1 tick 的 Stop Order）胜率更高、风险更小</b>；继续追空的空间已经很小，利润容易回撤。</li>
+  </ul>
+  <div class="warn">前提很重要：早盘趋势必须“够强、幅度够大”，用日 K 平均波幅做参照。若早盘只涨 0.4%，收盘倒跌 0.5% 就并不稀奇，上述 90% 规律不适用。</div>
+
+  <h3>3. 规律二：K 线类型决定你能读出多少信息</h3>
+  <table>
+    <tr><th>类型</th><th>特征</th><th>读法</th></tr>
+    <tr><td>趋势 K 线（Trend bar）</td><td>实体大，影线短</td><td>日内大概率单边推进，端点一侧常由早盘/尾盘主导；大阳线大阴线不要想象成来回震荡形成的</td></tr>
+    <tr><td>震荡 K 线（Trading range bar）</td><td>实体很小，上下影线长</td><td>日内来回穿越开盘价；十字星高低点至少有一个在早盘形成</td></tr>
+    <tr><td>信号 K 的质量</td><td>实体小、影线长 ≠ 好的反转信号</td><td>还要看左侧背景：连续 5 根强阳线收高位的上涨趋势，不支持在一根小阴线下方做空</td></tr>
+  </table>
+
+  <h3>4. 规律三：开盘价是磁铁（Magnet）</h3>
+  <p>Al Brooks 的原话被方方土译作“开盘价是一个磁铁”——它是目标位的一种。如果一根日 K 收成十字星（实体小、上下影线长），说明价格最后回到了开盘价附近。</p>
+  <ul>
+    <li>视频案例：Microsoft 日 K 处于震荡区间，其中一天日内先震荡、向下破位走出 measured move、再反弹，收盘几乎回到开盘价 → 日 K 就是一根长上下影的小实体。</li>
+    <li>条件叠加：<b>大背景是震荡区间 + 日内本身也表现震荡，回归开盘价的概率更高</b>。</li>
+    <li>对日内交易者的用法：把当日开盘价当作一个强目标位来对待，尤其在震荡日。</li>
+  </ul>
+
+  <h3>5. 跨周期工具：EMA20 怎么映射</h3>
+  <p>下降趋势中，价格反弹到 60 分钟 EMA20 受阻、随即反转，是空头逢高做空的参考。在 5 分钟图上没有 60 分钟 EMA20 时，可以用 <code>EMA240</code> 近似（1 小时 = 12 根 5 分钟 K，12 × 20 = 240）。视频提到 TradingView 有更准确的移植方法。</p>
+
+  <h3>6. 案例拆解：为什么第二笔交易利润回撤了</h3>
+  <div class="card" style="box-shadow:none;background:#fbfcfe">
+    <p>观众当天做了两笔：第一笔追涨做多，止损放前低下方，拿到 2 倍盈亏比——教科书式操作。第二笔在 32 号 K 入场做空，1 倍盈亏比时止盈一半，剩下的一半想拿更久，结果利润大幅回撤。</p>
+    <p><b>原因</b>：这段下降趋势中有很多大幅反弹，而且早盘曾强势上涨、虽被完全反转，但按上述 90% 规律，起涨点及下方是买盘区域。价格到了那里，空单继续持有就是在跟“空头止盈 + 多头做多”两股买盘对抗。</p>
+    <p><b>修正思路</b>：到了这类关键位置，要么按规则离场/减仓，要么把它当震荡区间高抛低吸；不能只因为“趋势还没破”就死拿。</p>
+  </div>
+
+  <h3>7. 把这一节变成你的决策链</h3>
+  <ol class="step">
+    <li><b>先看背景</b>：当前是上涨趋势、下降趋势、通道，还是震荡区间？早盘趋势够不够强（对比日均波幅）？</li>
+    <li><b>再读 K 线过程</b>：这根 K 的高/低点大概率在什么时段形成？是趋势 K 还是震荡 K？影线端点意味着谁在什么时候失败？</li>
+    <li><b>然后定信号</b>：上涨趋势里早盘下跌 = 找做多机会（大阴线收盘逢低买，或信号 K 上方 1 tick 挂 buy stop）；下降趋势反向。</li>
+    <li><b>最后管风险和目标</b>：止损放在关键位之外；目标看开盘价（磁铁）、起涨点、measured move 等；到了高概率买盘区不要继续追空。</li>
+  </ol>
+  <div class="note">“早盘”不限于日内交易：可以是一小时 K 线的前 20 分钟，也可以是月 K 线的前十天——本质是“一根 K 线形成过程的早期”。</div>
+</div>
+
+<h2>四、术语速查</h2>
+<div class="card">
+  <table>
+    <tr><th>术语</th><th>含义 / 本课用法</th></tr>
+    <tr><td>Tick</td><td>期货价格最小跳动单位；每一跳都由资金成交造成，不是纯噪音</td></tr>
+    <tr><td>Trend bar（趋势 K）</td><td>大实体、短影线，代表方向性推进</td></tr>
+    <tr><td>Trading range bar（震荡 K）</td><td>小实体、长影线，日内来回穿越</td></tr>
+    <tr><td>Doji（十字星）</td><td>开盘 ≈ 收盘；高低点至少一个在早盘形成，常回到开盘价</td></tr>
+    <tr><td>Magnet（磁铁）</td><td>价格倾向回去的位置；本课指开盘价作为目标位</td></tr>
+    <tr><td>Measured Move（测量移动）</td><td>突破/波段幅度的等倍投射，用作目标位（P2 提到，专题在第 4 章）</td></tr>
+    <tr><td>Buy / Sell Stop Order</td><td>在信号 K 上方/下方 1 tick 挂突破单，让市场把你带入交易</td></tr>
+    <tr><td>Scalp（剥头皮）</td><td>小目标、高频次的短线交易；在关键区常作为买方力量的一部分</td></tr>
+    <tr><td>EMA20 / EMA240</td><td>20 周期指数均线；5 分钟图用 EMA240 近似 60 分钟 EMA20</td></tr>
+  </table>
+</div>
+
+<h2>五、自测：确认你真的吸收了</h2>
+<div class="card">
+  <details><summary>1. 上涨趋势中日 K 带长下影线，低点更可能在什么时候形成？意味着什么？</summary><p>更可能在早盘形成：先跌后涨、收在高位。意味着早盘下跌常是空头陷阱与做多机会；若连续多根同样形态，就是反复出现的日内交易机会。</p></details>
+  <details><summary>2. “早盘强趋势被反转也走不远”的前提是什么？</summary><p>早盘趋势幅度要够大，用日 K 平均波幅做参照（视频举例 SPY 约 0.8%）。幅度不够时，反转超过起涨点的概率明显上升。</p></details>
+  <details><summary>3. 为什么起涨点下方买方更多？</summary><p>两股力量：做空者止盈平仓 + 多头逢低做 scalp。所以继续追空的盈利空间小、回撤风险大。</p></details>
+  <details><summary>4. 十字星为什么不能简单当成“市场噪音”？</summary><p>因为它说明价格最终回到开盘价附近；开盘价是磁铁。结合震荡背景与日内震荡特征，回归开盘价是高概率事件，可以成为目标位。</p></details>
+  <details><summary>5. 小实体长影线的小阴线，在连续 5 根强阳线之后，能不能在最低点下方挂 sell stop 做空？</summary><p>不能算好选择：它本身不是好的做空信号 K，左侧背景也不支持反转。这体现“背景优先于信号 K”。</p></details>
+</div>
+
+<h2>六、复盘清单（下次看盘直接照做）</h2>
+<div class="card">
+  <ul>
+    <li>□ 先用一句英文/中文写出当前背景：trend / wide channel / narrow channel / trading range</li>
+    <li>□ 标出这根 K 的高点、低点分别在形成过程的哪个时段（早盘 / 尾盘 / 事件驱动）</li>
+    <li>□ 判断早盘趋势幅度与日均波幅的关系，决定“当震荡处理”还是“当趋势处理”</li>
+    <li>□ 在图上标出磁铁（开盘价）、起涨点/起跌点、前高前低三个位置</li>
+    <li>□ 写清入场依据出自课程哪一节、哪张图；写清止损与目标位</li>
+    <li>□ 交易后记录：是否在关键买盘/卖盘区还死拿仓位？利润回撤是否本可避免？</li>
+  </ul>
+</div>
+
+<div class="disclaimer">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  <br><br>资料来源：B站 BV1G2AgzkELu《完整整理合集【价格行为学】专题课程》P1、P2 音频转写；概率与数值均为视频中讲师所述经验统计，非独立回测结果，需自行验证。
+</div>
+
+</div>
+</body>
+</html>
